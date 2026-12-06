@@ -74,3 +74,27 @@ test("null params and non-object arguments on tools/call are invalid params, not
   const badName = await handle({ jsonrpc: "2.0", id: 15, method: "tools/call", params: { name: 42 } });
   assert.equal(badName.error.code, -32602);
 });
+
+test("--help prints a quoted, unencoded path when the clone path has spaces", async () => {
+  const { cpSync, mkdtempSync, realpathSync, rmSync } = await import("node:fs");
+  const { spawnSync } = await import("node:child_process");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+
+  const tempDir = realpathSync(mkdtempSync(join(tmpdir(), "pump fun mcp ")));
+  try {
+    cpSync("bin", join(tempDir, "bin"), { recursive: true });
+    cpSync("lib", join(tempDir, "lib"), { recursive: true });
+    cpSync("package.json", join(tempDir, "package.json"));
+
+    const binPath = join(tempDir, "bin", "pump-fun-mcp.js");
+    const res = spawnSync(process.execPath, [binPath, "--help"], {
+      encoding: "utf8",
+    });
+    assert.equal(res.status, 0);
+    assert.ok(res.stderr.includes(`"${binPath}"`));
+    assert.ok(!res.stderr.includes("%20"));
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+});
