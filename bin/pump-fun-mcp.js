@@ -32,9 +32,13 @@ rl.on("line", async (line) => {
   catch { send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }); return; }
   pending++;
   try {
-    const messages = Array.isArray(msg) ? msg : [msg];
-    const replies = (await Promise.all(messages.map(handle))).filter(Boolean);
-    if (Array.isArray(msg)) { if (replies.length) send(replies); } else if (replies[0]) send(replies[0]);
+    if (Array.isArray(msg) && msg.length === 0) {
+      send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } });
+    } else {
+      const messages = Array.isArray(msg) ? msg : [msg];
+      const replies = (await Promise.all(messages.map(handle))).filter(Boolean);
+      if (Array.isArray(msg)) { if (replies.length) send(replies); } else if (replies[0]) send(replies[0]);
+    }
   } catch (err) {
     process.stderr.write(`[pump-fun-mcp] ${err.stack || err}\n`);
     if (msg?.id !== undefined) send({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Internal error" } });
