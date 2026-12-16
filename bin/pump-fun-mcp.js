@@ -2,13 +2,14 @@
 // MCP server over stdio: one JSON-RPC message per line. Logs go to stderr only,
 // because stdout belongs to the protocol.
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import { handle } from "../lib/server.js";
 
 if (process.argv.includes("--help")) {
   process.stderr.write(`pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
 
 Add it to your MCP client, for example Claude Code:
-  claude mcp add pump-fun -- node ${new URL("./pump-fun-mcp.js", import.meta.url).pathname}
+  claude mcp add pump-fun -- node "${fileURLToPath(new URL("./pump-fun-mcp.js", import.meta.url))}"
 
 Tools: token_info, rug_check, top_holders, screen_tokens, whale_trades, wallet_trades
 Environment: SOLANA_RPC_URL (optional, faster wallet_trades)
