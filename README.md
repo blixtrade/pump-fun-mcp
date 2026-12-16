@@ -1,5 +1,7 @@
 # pump.fun MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-blixtrade-pump-fun-mcp-8510425e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-blixtrade-pump-fun-mcp-8510425e)
+
 An MCP server that gives Claude, Cursor and other AI assistants six Solana memecoin research tools: token info, rug check, top holders, a screener, whale trades and wallet trades. Read-only, no keys.
 
 ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-mcp/) [![blixtrade/pump-fun-mcp MCP server](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp)
