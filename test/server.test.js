@@ -98,3 +98,18 @@ test("--help prints a quoted, unencoded path when the clone path has spaces", as
     rmSync(tempDir, { recursive: true, force: true });
   }
 });
+
+test("invalid requests without id return -32600 with id null, and empty batch [] returns -32600", async () => {
+  for (const bad of [{ foo: 1 }, { jsonrpc: "2.0", method: 1 }, null]) {
+    const res = await handle(bad);
+    assert.deepEqual(res, { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } });
+  }
+  assert.equal(await handle({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
+
+  const { execFileSync } = await import("node:child_process");
+  const out = execFileSync(process.execPath, ["bin/pump-fun-mcp.js"], {
+    input: "[]\n",
+    encoding: "utf8",
+  }).trim();
+  assert.deepEqual(JSON.parse(out), { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } });
+});
