@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "pump-fun-mcp",
+  "display_name": "pump.fun MCP Server",
+  "version": "1.0.2",
+  "description": "Read-only Solana memecoin & pump.fun MCP server: token info, rug checks, holders, screener, whales.",
+  "author": {
+    "name": "Blix Trade",
+    "url": "https://blixvip.com"
+  },
+  "homepage": "https://blixtrade.github.io/pump-fun-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixtrade/pump-fun-mcp"
+  },
+  "support": "https://github.com/blixtrade/pump-fun-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "solana",
+    "pumpfun",
+    "memecoin",
+    "mcp",
+    "crypto"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/pump-fun-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/pump-fun-mcp.js"
+      ],
+      "env": {
+        "SOLANA_RPC_URL": "${user_config.rpc_url}"
+      }
+    }
+  },
+  "user_config": {
+    "rpc_url": {
+      "type": "string",
+      "title": "Solana RPC URL",
+      "description": "Optional custom Solana RPC endpoint (defaults to public mainnet RPC).",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

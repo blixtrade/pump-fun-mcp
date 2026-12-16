@@ -1,0 +1,51 @@
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v1.0.2)"
+        required: true
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check versions match the tag
+        run: |
+          v="${TAG#v}"
+          test "$(node -p "require('./package.json').version")" = "$v"
+          test "$(node -p "require('./manifest.json').version")" = "$v"
+          test "$(node -p "require('./server.json').version")" = "$v"
+      - name: Build the .mcpb bundle
+        run: |
+          npx -y @anthropic-ai/mcpb@2.1.2 validate manifest.json
+          npx -y @anthropic-ai/mcpb@2.1.2 pack . pump-fun-mcp.mcpb
+      - name: Attach it to the release
+        run: gh release upload "$TAG" pump-fun-mcp.mcpb --clobber
+      - name: Point server.json at the bundle
+        run: |
+          sha=$(sha256sum pump-fun-mcp.mcpb | cut -d' ' -f1)
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/pump-fun-mcp.mcpb"
+          node -e '
+            const fs = require("fs"); const s = JSON.parse(fs.readFileSync("server.json"));
+            const env = s.packages[0].environmentVariables;
+            s.packages = [{ registryType: "mcpb", identifier: process.argv[1], fileSha256: process.argv[2], transport: { type: "stdio" }, environmentVariables: env }];
+            fs.writeFileSync("server.json", JSON.stringify(s, null, 2));
+          ' "$url" "$sha"
+          cat server.json
+      - name: Publish
+        run: |
+          curl -sL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.9/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
