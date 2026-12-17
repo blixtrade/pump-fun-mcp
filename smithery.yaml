@@ -1,0 +1,15 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      solanaRpcUrl:
+        type: string
+        title: Solana RPC URL (optional)
+        description: Optional custom Solana mainnet RPC URL for faster wallet_trades
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/pump-fun-mcp.js'],
+      env: config.solanaRpcUrl ? { SOLANA_RPC_URL: config.solanaRpcUrl } : {}
+    })
