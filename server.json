@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "pump-fun-mcp",
+      "identifier": "@blixtrade/pump-fun-mcp",
       "version": "1.0.2",
       "runtimeHint": "npx",
       "transport": {
