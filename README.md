@@ -4,7 +4,7 @@
 
 An MCP server that gives Claude, Cursor and other AI assistants six Solana memecoin research tools: token info, rug check, top holders, a screener, whale trades and wallet trades. Read-only, no keys.
 
-[![GitHub stars](https://img.shields.io/github/stars/blixtrade/pump-fun-mcp?style=flat&color=14f195)](https://github.com/blixtrade/pump-fun-mcp/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-mcp/) [![blixtrade/pump-fun-mcp MCP server](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp)
+[![npm version](https://img.shields.io/npm/v/%40blixtrade%2Fpump-fun-mcp?color=14f195)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![npm downloads](https://img.shields.io/npm/dm/%40blixtrade%2Fpump-fun-mcp)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/pump-fun-mcp?style=flat&color=14f195)](https://github.com/blixtrade/pump-fun-mcp/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-mcp/) [![blixtrade/pump-fun-mcp MCP server](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp)
 
 <p align="center">
   <img src="assets/demo.svg" alt="pump-fun-mcp terminal demo" width="820">
@@ -29,7 +29,7 @@ You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to ins
 Add it to Claude Code:
 
 ```bash
-claude mcp add pump-fun -- npx -y github:blixtrade/pump-fun-mcp
+claude mcp add pump-fun -- npx -y @blixtrade/pump-fun-mcp
 ```
 
 Or to any client that takes an `mcpServers` config (Claude Desktop, Cursor, Windsurf):
@@ -41,7 +41,7 @@ Or to any client that takes an `mcpServers` config (Claude Desktop, Cursor, Wind
       "command": "npx",
       "args": [
         "-y",
-        "github:blixtrade/pump-fun-mcp"
+        "@blixtrade/pump-fun-mcp"
       ]
     }
   }

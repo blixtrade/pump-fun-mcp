@@ -1,5 +1,5 @@
 {
-  "name": "pump-fun-mcp",
+  "name": "@blixtrade/pump-fun-mcp",
   "version": "1.0.2",
   "description": "MCP server for Solana memecoin and pump.fun research: token info, rug checks, top holders, screener, whale and wallet trades for Claude, Cursor and other AI assistants.",
   "type": "module",
@@ -30,5 +30,15 @@
     "type": "git",
     "url": "git+https://github.com/blixtrade/pump-fun-mcp.git"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/blixtrade/pump-fun-mcp/issues"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ]
 }
