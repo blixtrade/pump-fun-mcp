@@ -4,9 +4,26 @@
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { handle } from "../lib/server.js";
+import { readFileSync } from "node:fs";
+
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  const { version } = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  process.stdout.write(`${version}\n`);
+  process.exit(0);
+}
 
 if (process.argv.includes("--help")) {
   process.stderr.write(`pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
+
+Usage:
+  pump-fun-mcp [--help] [--version] [-v]
+
+Options:
+  --help       Show this help message
+  --version    Show the server version
+  -v           Show the server version
 
 Add it to your MCP client, for example Claude Code:
   claude mcp add pump-fun -- node "${fileURLToPath(new URL("./pump-fun-mcp.js", import.meta.url))}"

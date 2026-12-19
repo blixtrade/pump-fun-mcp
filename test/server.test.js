@@ -3,16 +3,17 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { handle } from "../lib/server.js";
+import packageJson from "../package.json" with { type: "json" };
 
 test("initialize negotiates the protocol version", async () => {
   const r = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "1" } } });
   assert.equal(r.result.protocolVersion, "2025-03-26");
   assert.equal(r.result.serverInfo.name, "pump-fun-mcp");
+  assert.equal(r.result.serverInfo.version, packageJson.version);
   assert.ok(r.result.capabilities.tools);
   const future = await handle({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "2099-01-01" } });
   assert.equal(future.result.protocolVersion, "2025-06-18");
 });
-
 test("tools/list returns six tools with object schemas", async () => {
   const r = await handle({ jsonrpc: "2.0", id: 3, method: "tools/list" });
   assert.equal(r.result.tools.length, 6);
@@ -112,4 +113,20 @@ test("invalid requests without id return -32600 with id null, and empty batch []
     encoding: "utf8",
   }).trim();
   assert.deepEqual(JSON.parse(out), { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } });
+});
+test("CLI --version and -v print the package version and exit successfully", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const binPath = fileURLToPath(
+    new URL("../bin/pump-fun-mcp.js", import.meta.url),
+  );
+
+  for (const flag of ["--version", "-v"]) {
+    const res = spawnSync(process.execPath, [binPath, flag], {
+      encoding: "utf8",
+    });
+
+    assert.equal(res.status, 0);
+    assert.equal(res.stdout.trim(), packageJson.version);
+    assert.equal(res.stderr, "");
+  }
 });

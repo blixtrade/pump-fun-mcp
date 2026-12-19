@@ -107,6 +107,14 @@ Real output from a run on 18 November 2026:
 ```text
 pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
 
+Usage:
+  pump-fun-mcp [--help] [--version] [-v]
+
+Options:
+  --help       Show this help message
+  --version    Show the server version
+  -v           Show the server version
+
 Add it to your MCP client, for example Claude Code:
 
 claude mcp add pump-fun -- node /path/to/pump-fun-mcp/bin/pump-fun-mcp.js
