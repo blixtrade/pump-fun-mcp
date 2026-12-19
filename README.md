@@ -54,7 +54,9 @@ To run from a clone instead:
 
 ```bash
 git clone https://github.com/blixtrade/pump-fun-mcp.git
-claude mcp add pump-fun -- node $(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js
+
+# Run this command from the parent directory containing pump-fun-mcp/
+claude mcp add pump-fun -- node "$(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js"
 ```
 
 ## Example output
@@ -62,7 +64,7 @@ claude mcp add pump-fun -- node $(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js
 Real output from a run on 18 November 2026:
 
 ```json
-// tools/call rug_check {"mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump"}  (findings trimmed to 4)
+// tools/call rug_check {"mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump"} (findings trimmed to 4)
 {
   "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
   "name": "DacityCoin",
@@ -106,11 +108,14 @@ Real output from a run on 18 November 2026:
 pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
 
 Add it to your MCP client, for example Claude Code:
-  claude mcp add pump-fun -- node /home/blix/blixtrade-org/pump-fun-mcp/bin/pump-fun-mcp.js
+
+claude mcp add pump-fun -- node /path/to/pump-fun-mcp/bin/pump-fun-mcp.js
 
 Tools: token_info, rug_check, top_holders, screen_tokens, whale_trades, wallet_trades
 Environment: SOLANA_RPC_URL (optional, faster wallet_trades)
 ```
+
+Running `--help` prints the exact path for your local clone.
 
 ## How it works
 
