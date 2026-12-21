@@ -39,6 +39,14 @@
   },
   "files": [
     "bin",
-    "lib"
-  ]
+    "lib",
+    "index.js",
+    "index.d.ts"
+  ],
+  "main": "./index.js",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
+  "types": "./index.d.ts"
 }

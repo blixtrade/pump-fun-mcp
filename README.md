@@ -170,6 +170,15 @@ Want all of this in one place, live, with AI on every coin? **[Open BLIX](https:
 
 This is research software, not financial advice. Memecoins are extremely volatile and most go to zero. Never trade more than you can afford to lose. The data comes from free third-party APIs that can be wrong, late or unavailable.
 
+## Programmatic usage
+
+```js
+import { handle, TOOL_MAP } from "@blixtrade/pump-fun-mcp";
+
+const res = await handle({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+console.log(res.result.tools.map((t) => t.name));
+```
+
 ## License
 
 [MIT](LICENSE)
