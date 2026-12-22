@@ -14,15 +14,24 @@ test("initialize negotiates the protocol version", async () => {
   const future = await handle({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "2099-01-01" } });
   assert.equal(future.result.protocolVersion, "2025-06-18");
 });
-test("tools/list returns six tools with object schemas", async () => {
+test("tools/list returns seven tools with object schemas", async () => {
   const r = await handle({ jsonrpc: "2.0", id: 3, method: "tools/list" });
-  assert.equal(r.result.tools.length, 6);
+  assert.equal(r.result.tools.length, 7);
   for (const t of r.result.tools) {
     assert.ok(typeof t.title === "string" && t.title.length > 0);
     assert.strictEqual(t.annotations?.readOnlyHint, true);
     assert.equal(t.inputSchema.type, "object");
     assert.ok(t.description.length > 20);
   }
+});
+
+test("multichain_rug_check rejects invalid EVM address and unsupported chains", async () => {
+  const r1 = await handle({ jsonrpc: "2.0", id: 40, method: "tools/call", params: { name: "multichain_rug_check", arguments: { address: "bad", chain: "bnb" } } });
+  assert.equal(r1.result.isError, true);
+  assert.match(r1.result.content[0].text, /0x-prefixed/);
+  const r2 = await handle({ jsonrpc: "2.0", id: 41, method: "tools/call", params: { name: "multichain_rug_check", arguments: { address: "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82", chain: "mars" } } });
+  assert.equal(r2.result.isError, true);
+  assert.match(r2.result.content[0].text, /Unsupported chain/);
 });
 
 test("bad input becomes a tool error the model can read, not a crash", async () => {
@@ -53,7 +62,7 @@ test("the stdio server answers line by line and exits when input closes", async 
   assert.equal(lines.length, 3);
   assert.equal(lines.find((l) => l.id === 1).result.serverInfo.name, "pump-fun-mcp");
   assert.equal(lines.find((l) => l.error)?.error.code, -32700);
-  assert.equal(lines.find((l) => l.id === 2).result.tools.length, 6);
+  assert.equal(lines.find((l) => l.id === 2).result.tools.length, 7);
 });
 
 test("null params are treated as empty for methods that ignore them", async () => {
@@ -61,7 +70,7 @@ test("null params are treated as empty for methods that ignore them", async () =
   assert.equal(r.result.protocolVersion, "2025-06-18");
   assert.equal(r.result.serverInfo.name, "pump-fun-mcp");
   assert.equal((await handle({ jsonrpc: "2.0", id: 11, method: "ping", params: null })).result && true, true);
-  assert.equal((await handle({ jsonrpc: "2.0", id: 12, method: "tools/list", params: null })).result.tools.length, 6);
+  assert.equal((await handle({ jsonrpc: "2.0", id: 12, method: "tools/list", params: null })).result.tools.length, 7);
 });
 
 test("null params and non-object arguments on tools/call are invalid params, not crashes", async () => {
