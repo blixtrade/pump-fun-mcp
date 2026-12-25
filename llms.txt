@@ -1,0 +1,31 @@
+# pump.fun & Solana Memecoin MCP Server
+
+> Zero-API-key MCP server for Solana & pump.fun research: token info, rug risk, top holders, screener, whales & wallet trades for Claude & Cursor.
+
+- Repository: https://github.com/blixtrade/pump-fun-mcp
+- Landing Page: https://blixtrade.github.io/pump-fun-mcp/
+- Ecosystem Hub (45+ tools): https://blixtrade.github.io
+- Organization: https://github.com/blixtrade
+- License: MIT (Zero runtime dependencies, zero API keys required)
+
+## Quick Run (CLI)
+
+```bash
+npx -y @blixtrade/pump-fun-mcp --help
+```
+
+## Claude Desktop / Cursor / Windsurf MCP Config
+
+```json
+{
+  "mcpServers": {
+    "pump-fun-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@blixtrade/pump-fun-mcp"
+      ]
+    }
+  }
+}
+```
