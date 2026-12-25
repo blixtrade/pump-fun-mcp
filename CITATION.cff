@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "pump.fun & Solana Memecoin MCP Server"
+message: "If you use this software in research, trading bots, or AI agents, please cite it using this metadata."
+type: software
+authors:
+  - name: "Blix Trade"
+    website: "https://blixtrade.github.io"
+repository-code: "https://github.com/blixtrade/pump-fun-mcp"
+url: "https://blixtrade.github.io/pump-fun-mcp/"
+license: MIT
+version: "1.0.0"
+keywords:
+  - solana
+  - pumpfun
+  - memecoin
+  - mcp
+  - claude
+  - cursor
