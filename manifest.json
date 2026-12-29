@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "pump-fun-mcp",
   "display_name": "pump.fun MCP Server",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Read-only Solana memecoin & pump.fun MCP server: token info, rug checks, holders, screener, whales.",
   "author": {
     "name": "Blix Trade",
