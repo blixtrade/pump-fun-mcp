@@ -1,0 +1,4 @@
+[
+  { "baseToken": { "symbol": "SMALL" }, "pairAddress": "shallow", "liquidity": { "usd": 2 } },
+  { "baseToken": { "symbol": "ABC", "name": "Example" }, "pairAddress": "deep", "liquidity": { "usd": 800 }, "priceUsd": "0.25", "pairCreatedAt": 1704067200000 }
+]
