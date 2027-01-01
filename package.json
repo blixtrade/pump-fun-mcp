@@ -1,6 +1,6 @@
 {
   "name": "@blixtrade/pump-fun-mcp",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "MCP server for Solana memecoin and pump.fun research: token info, rug checks, top holders, screener, whale and wallet trades for Claude, Cursor and other AI assistants.",
   "type": "module",
   "bin": {
